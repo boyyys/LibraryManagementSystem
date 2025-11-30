@@ -51,6 +51,7 @@ namespace LibraryManagementSystem
         {
             Form1 f1 = new Form1();
             f1.Show();
+            this.Hide();
         }
 
         private void btn_stdReg_Click(object sender, EventArgs e)

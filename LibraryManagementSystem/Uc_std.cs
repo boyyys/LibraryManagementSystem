@@ -7,40 +7,49 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace LibraryManagementSystem
 {
     public partial class Uc_std : UserControl
     {
+        string connStr;
+        public static string kode_user;
+        public static string username;
+        public static string nama_user;
+        public static string role;
+        MySqlConnection conn;
         public Uc_std()
         {
             InitializeComponent();
+            string connStr = "server=127.0.0.1;port=3306;user=root;password=;database=db_pengaduan;";
+            conn = new MySqlConnection(connStr);
         }
 
         private void textBox1_MouseHover(object sender, EventArgs e)
         {
-            if (txtstd_user.Text == "UserName")
+            if (txtpustaka_user.Text == "UserName")
             {
-                txtstd_user.Text = "";
-                txtstd_user.ForeColor = Color.Silver;
+                txtpustaka_user.Text = "";
+                txtpustaka_user.ForeColor = Color.Silver;
             }
         }
 
         private void textBox1_MouseLeave(object sender, EventArgs e)
         {
-            if (txtstd_user.Text == "")
+            if (txtpustaka_user.Text == "")
             {
-                txtstd_user.Text = "UserName";
-                txtstd_user.ForeColor = Color.Silver;
+                txtpustaka_user.Text = "UserName";
+                txtpustaka_user.ForeColor = Color.Silver;
             }
         }
 
         private void textBox2_MouseHover(object sender, EventArgs e)
         {
-            if (txtstd_pass.Text == "Password")
+            if (txtpustaka_pass.Text == "Password")
             {
-                txtstd_pass.Text = "";
-                txtstd_pass.ForeColor = Color.Silver;
+                txtpustaka_pass.Text = "";
+                txtpustaka_pass.ForeColor = Color.Silver;
             }
         }
 
@@ -51,10 +60,10 @@ namespace LibraryManagementSystem
 
         private void textBox2_MouseLeave(object sender, EventArgs e)
         {
-            if (txtstd_pass.Text == "")
+            if (txtpustaka_pass.Text == "")
             {
-                txtstd_pass.Text = "Password";
-                txtstd_pass.ForeColor = Color.Silver;
+                txtpustaka_pass.Text = "Password";
+                txtpustaka_pass.ForeColor = Color.Silver;
             }
         }
 
@@ -70,26 +79,61 @@ namespace LibraryManagementSystem
 
         private void button1_Click(object sender, EventArgs e)
         {
-            this.Hide();
-            if (txtstd_user.Text == "Student" && txtstd_pass.Text == "Student")
             {
-                Form2 f = new Form2();
-                f.Show();
-            }
-            else
-            {
-                MessageBox.Show("Invalid Username or Password", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (txtpustaka_user.Text == "" || txtpustaka_pass.Text == "")
+                {
+                    MessageBox.Show("Username atau Password tidak boleh kosong!",
+                                    "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                try
+                {
+                    conn.Open();
+
+                    string query = "SELECT * FROM tbl_user WHERE username=@user AND pwd=@pass";
+                    MySqlCommand cmd = new MySqlCommand(query, conn);
+
+                    cmd.Parameters.AddWithValue("@user", txtpustaka_user.Text);
+                    cmd.Parameters.AddWithValue("@pass", txtpustaka_pass.Text);
+
+                    MySqlDataReader rd = cmd.ExecuteReader();
+
+                    if (rd.Read())
+                    {
+                      
+                        // Buka form Menu
+                        Form2 form2 = new Form2();
+                        form2.Show();
+                        Form1 parentForm = this.FindForm() as Form1;
+                        parentForm.Hide();     // sembunyikan dulu
+                        
+
+                    }
+                    else
+                    {
+                        MessageBox.Show("Username atau Password salah!",
+                                        "Gagal Login", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+
+                    rd.Close();
+                    conn.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error: " + ex.Message);
+                }
             }
         }
 
         private void txtstd_user_TextChanged(object sender, EventArgs e)
         {
-            txtstd_user.ForeColor = Color.Black;
+            txtpustaka_user.ForeColor = Color.Black;
         }
 
         private void txtstd_pass_TextChanged_1(object sender, EventArgs e)
         {
-            txtstd_pass.ForeColor = Color.Black;
+            txtpustaka_pass.ForeColor = Color.Black;
         }
 
         private void groupBox1_Enter(object sender, EventArgs e)
@@ -119,6 +163,11 @@ namespace LibraryManagementSystem
                 box.Font,
                 new Point(10, 0),                        // posisi teks
                 box.ForeColor);
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

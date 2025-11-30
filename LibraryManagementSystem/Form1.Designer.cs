@@ -29,27 +29,11 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
-            btn_admin = new Button();
             label1 = new Label();
-            btn_std = new Button();
-            userControl11 = new UserControl1();
             uc_std1 = new Uc_std();
             pictureBox1 = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
-            // 
-            // btn_admin
-            // 
-            btn_admin.BackColor = Color.Black;
-            btn_admin.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_admin.ForeColor = SystemColors.ButtonFace;
-            btn_admin.Location = new Point(423, 140);
-            btn_admin.Name = "btn_admin";
-            btn_admin.Size = new Size(184, 55);
-            btn_admin.TabIndex = 0;
-            btn_admin.Text = "Admin";
-            btn_admin.UseVisualStyleBackColor = false;
-            btn_admin.Click += btn_admin_Click;
             // 
             // label1
             // 
@@ -63,29 +47,6 @@
             label1.TabIndex = 1;
             label1.Text = "Peminjaman Buku";
             label1.Click += label1_Click;
-            // 
-            // btn_std
-            // 
-            btn_std.BackColor = Color.Black;
-            btn_std.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btn_std.ForeColor = SystemColors.ButtonFace;
-            btn_std.Location = new Point(663, 140);
-            btn_std.Name = "btn_std";
-            btn_std.Size = new Size(170, 55);
-            btn_std.TabIndex = 2;
-            btn_std.Text = "Student";
-            btn_std.UseVisualStyleBackColor = false;
-            btn_std.Click += btn_std_Click;
-            btn_std.MouseLeave += btn_std_MouseLeave;
-            // 
-            // userControl11
-            // 
-            userControl11.BackColor = Color.Black;
-            userControl11.Location = new Point(423, 220);
-            userControl11.Name = "userControl11";
-            userControl11.Size = new Size(410, 375);
-            userControl11.TabIndex = 3;
-            userControl11.Load += userControl11_Load;
             // 
             // uc_std1
             // 
@@ -120,25 +81,19 @@
             ClientSize = new Size(1263, 665);
             Controls.Add(pictureBox1);
             Controls.Add(uc_std1);
-            Controls.Add(userControl11);
-            Controls.Add(btn_std);
             Controls.Add(label1);
-            Controls.Add(btn_admin);
             FormBorderStyle = FormBorderStyle.None;
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Form1";
+            Load += Form1_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
 
         #endregion
-
-        private Button btn_admin;
         private Label label1;
-        private Button btn_std;
-        private UserControl1 userControl11;
         private Uc_std uc_std1;
         private PictureBox pictureBox1;
     }

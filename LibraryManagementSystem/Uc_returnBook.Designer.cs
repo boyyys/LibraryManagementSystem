@@ -90,6 +90,7 @@
             stdID.Name = "stdID";
             stdID.Size = new Size(422, 27);
             stdID.TabIndex = 4;
+            stdID.TextChanged += stdID_TextChanged;
             // 
             // label2
             // 
@@ -121,6 +122,7 @@
             stdSem.Name = "stdSem";
             stdSem.Size = new Size(422, 27);
             stdSem.TabIndex = 4;
+            stdSem.TextChanged += stdSem_TextChanged;
             // 
             // label4
             // 
@@ -141,6 +143,7 @@
             groupBox4.Size = new Size(456, 64);
             groupBox4.TabIndex = 33;
             groupBox4.TabStop = false;
+            groupBox4.Enter += groupBox4_Enter;
             // 
             // stdDept
             // 
@@ -152,6 +155,7 @@
             stdDept.Name = "stdDept";
             stdDept.Size = new Size(423, 27);
             stdDept.TabIndex = 4;
+            stdDept.TextChanged += stdDept_TextChanged;
             // 
             // label5
             // 

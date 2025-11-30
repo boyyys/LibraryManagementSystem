@@ -37,10 +37,10 @@
             label2 = new Label();
             groupBox2 = new GroupBox();
             pictureBox2 = new PictureBox();
-            txtstd_pass = new TextBox();
+            txtpustaka_pass = new TextBox();
             groupBox1 = new GroupBox();
             pictureBox1 = new PictureBox();
-            txtstd_user = new TextBox();
+            txtpustaka_user = new TextBox();
             panel1.SuspendLayout();
             groupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
@@ -66,11 +66,12 @@
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 16F);
             label1.ForeColor = Color.Black;
-            label1.Location = new Point(119, 13);
+            label1.Location = new Point(157, 12);
             label1.Name = "label1";
-            label1.Size = new Size(182, 37);
+            label1.Size = new Size(84, 37);
             label1.TabIndex = 0;
-            label1.Text = "Student Login";
+            label1.Text = "Login";
+            label1.Click += label1_Click;
             // 
             // button1
             // 
@@ -118,7 +119,7 @@
             // groupBox2
             // 
             groupBox2.Controls.Add(pictureBox2);
-            groupBox2.Controls.Add(txtstd_pass);
+            groupBox2.Controls.Add(txtpustaka_pass);
             groupBox2.Location = new Point(65, 153);
             groupBox2.Name = "groupBox2";
             groupBox2.Size = new Size(285, 64);
@@ -138,24 +139,24 @@
             pictureBox2.TabIndex = 2;
             pictureBox2.TabStop = false;
             // 
-            // txtstd_pass
+            // txtpustaka_pass
             // 
-            txtstd_pass.BorderStyle = BorderStyle.None;
-            txtstd_pass.ForeColor = Color.Black;
-            txtstd_pass.Location = new Point(57, 20);
-            txtstd_pass.Multiline = true;
-            txtstd_pass.Name = "txtstd_pass";
-            txtstd_pass.PasswordChar = '*';
-            txtstd_pass.Size = new Size(222, 34);
-            txtstd_pass.TabIndex = 1;
-            txtstd_pass.TextChanged += txtstd_pass_TextChanged_1;
-            txtstd_pass.MouseLeave += textBox2_MouseLeave;
-            txtstd_pass.MouseHover += textBox2_MouseHover;
+            txtpustaka_pass.BorderStyle = BorderStyle.None;
+            txtpustaka_pass.ForeColor = Color.Black;
+            txtpustaka_pass.Location = new Point(57, 20);
+            txtpustaka_pass.Multiline = true;
+            txtpustaka_pass.Name = "txtpustaka_pass";
+            txtpustaka_pass.PasswordChar = '*';
+            txtpustaka_pass.Size = new Size(222, 34);
+            txtpustaka_pass.TabIndex = 1;
+            txtpustaka_pass.TextChanged += txtstd_pass_TextChanged_1;
+            txtpustaka_pass.MouseLeave += textBox2_MouseLeave;
+            txtpustaka_pass.MouseHover += textBox2_MouseHover;
             // 
             // groupBox1
             // 
             groupBox1.Controls.Add(pictureBox1);
-            groupBox1.Controls.Add(txtstd_user);
+            groupBox1.Controls.Add(txtpustaka_user);
             groupBox1.Location = new Point(65, 84);
             groupBox1.Name = "groupBox1";
             groupBox1.Size = new Size(285, 66);
@@ -176,19 +177,19 @@
             pictureBox1.TabIndex = 2;
             pictureBox1.TabStop = false;
             // 
-            // txtstd_user
+            // txtpustaka_user
             // 
-            txtstd_user.BackColor = Color.WhiteSmoke;
-            txtstd_user.BorderStyle = BorderStyle.None;
-            txtstd_user.ForeColor = Color.Black;
-            txtstd_user.Location = new Point(57, 22);
-            txtstd_user.Multiline = true;
-            txtstd_user.Name = "txtstd_user";
-            txtstd_user.Size = new Size(222, 33);
-            txtstd_user.TabIndex = 1;
-            txtstd_user.TextChanged += txtstd_user_TextChanged;
-            txtstd_user.MouseLeave += textBox1_MouseLeave;
-            txtstd_user.MouseHover += textBox1_MouseHover;
+            txtpustaka_user.BackColor = Color.WhiteSmoke;
+            txtpustaka_user.BorderStyle = BorderStyle.None;
+            txtpustaka_user.ForeColor = Color.Black;
+            txtpustaka_user.Location = new Point(57, 22);
+            txtpustaka_user.Multiline = true;
+            txtpustaka_user.Name = "txtpustaka_user";
+            txtpustaka_user.Size = new Size(222, 33);
+            txtpustaka_user.TabIndex = 1;
+            txtpustaka_user.TextChanged += txtstd_user_TextChanged;
+            txtpustaka_user.MouseLeave += textBox1_MouseLeave;
+            txtpustaka_user.MouseHover += textBox1_MouseHover;
             // 
             // Uc_std
             // 
@@ -229,9 +230,9 @@
         private Label label2;
         private GroupBox groupBox2;
         private PictureBox pictureBox2;
-        private TextBox txtstd_pass;
+        private TextBox txtpustaka_pass;
         private GroupBox groupBox1;
         private PictureBox pictureBox1;
-        private TextBox txtstd_user;
+        private TextBox txtpustaka_user;
     }
 }

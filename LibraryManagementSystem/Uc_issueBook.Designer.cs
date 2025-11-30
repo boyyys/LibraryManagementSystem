@@ -31,7 +31,6 @@
             panel1 = new Panel();
             label1 = new Label();
             groupBox5 = new GroupBox();
-            stdIssueDate = new TextBox();
             label6 = new Label();
             groupBox4 = new GroupBox();
             stdAuthorName = new TextBox();
@@ -46,6 +45,7 @@
             stdName = new TextBox();
             label2 = new Label();
             std_save = new Button();
+            dateTimePicker1 = new DateTimePicker();
             panel1.SuspendLayout();
             groupBox5.SuspendLayout();
             groupBox4.SuspendLayout();
@@ -77,23 +77,13 @@
             // 
             // groupBox5
             // 
-            groupBox5.Controls.Add(stdIssueDate);
+            groupBox5.Controls.Add(dateTimePicker1);
             groupBox5.Location = new Point(281, 450);
             groupBox5.Name = "groupBox5";
             groupBox5.Size = new Size(601, 64);
             groupBox5.TabIndex = 23;
             groupBox5.TabStop = false;
-            // 
-            // stdIssueDate
-            // 
-            stdIssueDate.BackColor = Color.FromArgb(64, 64, 64);
-            stdIssueDate.BorderStyle = BorderStyle.None;
-            stdIssueDate.Font = new Font("Segoe UI", 12F);
-            stdIssueDate.ForeColor = SystemColors.WindowText;
-            stdIssueDate.Location = new Point(15, 23);
-            stdIssueDate.Name = "stdIssueDate";
-            stdIssueDate.Size = new Size(573, 27);
-            stdIssueDate.TabIndex = 4;
+            groupBox5.Enter += groupBox5_Enter;
             // 
             // label6
             // 
@@ -126,6 +116,7 @@
             stdAuthorName.Name = "stdAuthorName";
             stdAuthorName.Size = new Size(573, 27);
             stdAuthorName.TabIndex = 4;
+            stdAuthorName.TextChanged += stdAuthorName_TextChanged;
             // 
             // label5
             // 
@@ -157,6 +148,7 @@
             stdBookName.Name = "stdBookName";
             stdBookName.Size = new Size(573, 27);
             stdBookName.TabIndex = 4;
+            stdBookName.TextChanged += stdBookName_TextChanged;
             // 
             // label4
             // 
@@ -188,6 +180,7 @@
             stdId.Name = "stdId";
             stdId.Size = new Size(573, 27);
             stdId.TabIndex = 4;
+            stdId.TextChanged += stdId_TextChanged;
             // 
             // label3
             // 
@@ -209,6 +202,7 @@
             groupBox1.Size = new Size(601, 64);
             groupBox1.TabIndex = 15;
             groupBox1.TabStop = false;
+            groupBox1.Enter += groupBox1_Enter;
             // 
             // stdName
             // 
@@ -244,7 +238,16 @@
             std_save.TabIndex = 24;
             std_save.Text = "Issue Back";
             std_save.UseVisualStyleBackColor = false;
+            std_save.Click += std_save_Click;
             std_save.Paint += std_save_Paint;
+            // 
+            // dateTimePicker1
+            // 
+            dateTimePicker1.Location = new Point(338, 21);
+            dateTimePicker1.Name = "dateTimePicker1";
+            dateTimePicker1.Size = new Size(250, 27);
+            dateTimePicker1.TabIndex = 5;
+            dateTimePicker1.ValueChanged += dateTimePicker1_ValueChanged;
             // 
             // Uc_issueBook
             // 
@@ -268,7 +271,6 @@
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             groupBox5.ResumeLayout(false);
-            groupBox5.PerformLayout();
             groupBox4.ResumeLayout(false);
             groupBox4.PerformLayout();
             groupBox3.ResumeLayout(false);
@@ -286,7 +288,6 @@
         private Panel panel1;
         private Label label1;
         private GroupBox groupBox5;
-        private TextBox stdIssueDate;
         private Label label6;
         private GroupBox groupBox4;
         private TextBox stdAuthorName;
@@ -301,5 +302,6 @@
         private TextBox stdName;
         private Label label2;
         private Button std_save;
+        private DateTimePicker dateTimePicker1;
     }
 }

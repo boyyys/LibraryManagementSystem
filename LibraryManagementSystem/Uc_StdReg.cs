@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MySql.Data.MySqlClient;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,7 @@ namespace LibraryManagementSystem
         public Uc_StdReg()
         {
             InitializeComponent();
+
         }
 
         private void Uc_StdReg_Load(object sender, EventArgs e)
@@ -39,12 +41,28 @@ namespace LibraryManagementSystem
 
         private void std_save_Click(object sender, EventArgs e)
         {
-            std_save.ForeColor = Color.Black;
+            string connStr = "server=127.0.0.1;port=3306;user=root;password=;database=db_pengaduan;";
+            using (MySqlConnection conn = new MySqlConnection(connStr))
+            {
+                conn.Open();
+                string query = "INSERT INTO students (student_name, student_id, semester, department, contact_no) " +
+                               "VALUES (@name, @id, @sem, @dept, @contact)";
 
-            string stdData = stdName.Text + "," + stdId.Text + "," + stdDept.Text + stdDept.Text + "," + stdContact.Text;
-            StreamWriter stdDetail = new StreamWriter("StudentRec.txt", append: true);
-            stdDetail.WriteLine(stdData);
+                using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@name", stdName.Text);
+                    cmd.Parameters.AddWithValue("@id", stdId.Text);
+                    cmd.Parameters.AddWithValue("@sem", stdSem.Text);
+                    cmd.Parameters.AddWithValue("@dept", stdDept.Text);
+                    cmd.Parameters.AddWithValue("@contact", stdContact.Text);
+
+                    cmd.ExecuteNonQuery();
+                }
+            }
+
+            MessageBox.Show("Student Registered Successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
 
         private void stdSem_TextChanged(object sender, EventArgs e)
         {

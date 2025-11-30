@@ -8,9 +8,7 @@ namespace LibraryManagementSystem
             InitializeComponent();
 
 
-            // Sembunyikan dulu saat aplikasi dibuka
-            userControl11.Hide();
-            uc_std1.Hide();
+
         }
 
         private void btn_std_Click(object sender, EventArgs e)
@@ -18,15 +16,6 @@ namespace LibraryManagementSystem
             uc_std1.Show();
             uc_std1.BringToFront();
         }
-
-        private void btn_admin_Click(object sender, EventArgs e)
-        {
-
-
-            userControl11.Show();
-            userControl11.BringToFront();
-        }
-
 
         private void userControl11_Load(object sender, EventArgs e)
         {
@@ -39,7 +28,7 @@ namespace LibraryManagementSystem
         }
         private void Form1_Load_1(object sender, EventArgs e)
         {
-            userControl11.Hide();
+ 
             uc_std1.Hide();
         }
 
@@ -72,7 +61,12 @@ namespace LibraryManagementSystem
         private void pictureBox1_MouseLeave(object sender, EventArgs e)
         {
             pictureBox1.BackColor = Color.Transparent;
-            
+
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

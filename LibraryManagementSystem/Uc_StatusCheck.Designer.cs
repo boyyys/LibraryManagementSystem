@@ -96,6 +96,7 @@
             stdContact.Name = "stdContact";
             stdContact.Size = new Size(573, 27);
             stdContact.TabIndex = 4;
+            stdContact.TextChanged += stdContact_TextChanged;
             // 
             // label6
             // 
@@ -127,6 +128,7 @@
             stdDept.Name = "stdDept";
             stdDept.Size = new Size(573, 27);
             stdDept.TabIndex = 4;
+            stdDept.TextChanged += stdDept_TextChanged;
             // 
             // label5
             // 
@@ -158,6 +160,7 @@
             stdSem.Name = "stdSem";
             stdSem.Size = new Size(573, 27);
             stdSem.TabIndex = 4;
+            stdSem.TextChanged += stdSem_TextChanged;
             // 
             // label4
             // 
@@ -189,6 +192,7 @@
             stdName.Name = "stdName";
             stdName.Size = new Size(573, 27);
             stdName.TabIndex = 4;
+            stdName.TextChanged += stdName_TextChanged;
             // 
             // label3
             // 
@@ -221,6 +225,7 @@
             stdID.Name = "stdID";
             stdID.Size = new Size(411, 27);
             stdID.TabIndex = 4;
+            stdID.TextChanged += stdID_TextChanged;
             // 
             // label2
             // 
